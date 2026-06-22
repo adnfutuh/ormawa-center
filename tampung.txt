@@ -1,0 +1,26 @@
+<?php
+include('koneksi/koneksi.php');
+//session_start();
+
+// Cek apakah user sudah login
+if (!isset($_SESSION['id'])) {
+    header("Location: login.php");
+    exit;
+}
+
+$id = $_SESSION['id']; // ← ID dari tabel anggota
+
+$sql = "SELECT nama FROM anggota WHERE id = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $id);
+$stmt->execute();
+$stmt->bind_result($nama);
+$stmt->fetch();
+$stmt->close();
+$conn->close();
+?>
+
+<div class="welcome">
+                👋 Selamat Datang, <?= htmlspecialchars($nama); ?>!
+            </div>
+            <p>Anda berhasil login ke sistem Ormawa.</p>
