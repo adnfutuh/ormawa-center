@@ -244,7 +244,14 @@ unset($_SESSION['login_error']);
       <i class="fas fa-sign-in-alt"></i> Masuk ke Portal
     </button>
   </form>
-
+<div class="text-center mt-3">
+  <p class="mb-0">
+    Belum punya akun?
+    <a href="./registrasi.php" class="text-primary fw-semibold">
+      Daftar Sekarang
+    </a>
+  </p>
+</div>
   <div class="divider">
     <hr><span>Demo Akun</span><hr>
   </div>

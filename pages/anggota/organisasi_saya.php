@@ -109,12 +109,22 @@ $result = $conn->query("
               <?php endif; ?>
             </div>
             <?php endif; ?>
+            <div class="mt-3">
+    <a href="kartu_anggota.php?id=<?= $org['id'] ?>"
+       target="_blank"
+       class="btn btn-primary btn-sm w-100">
+        <i class="fas fa-id-card me-1"></i>
+        Cetak Kartu Anggota
+    </a>
+</div>
           </div>
         </div>
       </div>
       <?php endwhile; ?>
     </div>
-    <?php endif; ?>
+    <?php endif; ?><div class="mt-3">
+  
+</div>
   </div>
 
 </div></div></div>
