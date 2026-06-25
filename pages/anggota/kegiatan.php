@@ -64,15 +64,17 @@ $result = $conn->query("
     </div>
     <!-- Search & Filter -->
     <div class="p-3 border-bottom">
-      <form method="GET" class="row g-2 align-items-center">
+      <form method="GET" class="row g-3 align-items-end">
         <div class="col-md-6">
+          <label class="form-label visually-hidden" for="searchKegiatan">Cari kegiatan</label>
           <div class="input-group input-group-sm">
             <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
-            <input type="text" name="q" class="form-control" placeholder="Cari kegiatan atau organisasi..." value="<?= htmlspecialchars($search) ?>">
+            <input id="searchKegiatan" type="text" name="q" class="form-control" placeholder="Cari kegiatan atau organisasi..." value="<?= htmlspecialchars($search) ?>">
           </div>
         </div>
         <div class="col-md-3">
-          <select name="status" class="form-select form-select-sm">
+          <label class="form-label visually-hidden" for="filterStatus">Status</label>
+          <select id="filterStatus" name="status" class="form-select form-select-sm">
             <option value="">Semua Status</option>
             <?php foreach (['upcoming'=>'Akan Datang','ongoing'=>'Berlangsung','selesai'=>'Selesai','dibatalkan'=>'Dibatalkan'] as $v=>$l): ?>
             <option value="<?= $v ?>" <?= $filter_status===$v?'selected':'' ?>><?= $l ?></option>
@@ -97,43 +99,41 @@ $result = $conn->query("
     <div class="row g-3 p-3">
       <?php while ($keg = $result->fetch_assoc()): ?>
       <div class="col-md-6 col-xl-4">
-        <div class="card border-0 shadow-sm h-100" style="border-radius:14px;overflow:hidden">
-          <?php if ($keg['poster'] && file_exists('../../uploads/kegiatan/'.$keg['poster'])): ?>
-          <img src="/ormawa_center/uploads/kegiatan/<?= htmlspecialchars($keg['poster']) ?>"
-               alt="Poster" style="width:100%;height:140px;object-fit:cover">
-          <?php else: ?>
-          <div style="height:80px;background:linear-gradient(135deg,#2563EB,#7C3AED);display:flex;align-items:center;justify-content:center">
-            <i class="fas fa-calendar-alt text-white" style="font-size:28px;opacity:.6"></i>
+        <article class="kegiatan-card">
+          <div class="card-poster">
+            <?php if ($keg['poster'] && file_exists('../../uploads/kegiatan/'.$keg['poster'])): ?>
+            <img src="/ormawa_center/uploads/kegiatan/<?= htmlspecialchars($keg['poster']) ?>" alt="Poster kegiatan">
+            <?php else: ?>
+            <i class="fas fa-calendar-alt"></i>
+            <?php endif; ?>
           </div>
-          <?php endif; ?>
-          <div class="card-body p-3">
-            <div class="d-flex justify-content-between align-items-start mb-2">
-              <?= badgeStatusKegiatan($keg['status']) ?>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-3 gap-2">
+              <div><?= badgeStatusKegiatan($keg['status']) ?></div>
               <?php if ($keg['sudah_daftar']): ?>
               <span class="badge bg-success-subtle text-success" style="font-size:11px"><i class="fas fa-check me-1"></i>Terdaftar</span>
               <?php endif; ?>
             </div>
-            <div class="fw-700 mb-1" style="font-size:14px"><?= htmlspecialchars($keg['judul']) ?></div>
-            <div class="text-muted mb-2" style="font-size:12px">
-              <i class="fas fa-building me-1"></i><?= htmlspecialchars($keg['singkatan'] ?: $keg['org_nama']) ?>
-            </div>
-            <div style="font-size:12px" class="mb-3">
-              <div><i class="fas fa-calendar me-2 text-muted"></i><?= formatTanggal($keg['tanggal']) ?></div>
-              <?php if ($keg['waktu_mulai']): ?>
-              <div><i class="fas fa-clock me-2 text-muted"></i><?= substr($keg['waktu_mulai'],0,5) ?><?= $keg['waktu_selesai'] ? ' – '.substr($keg['waktu_selesai'],0,5) : '' ?></div>
-              <?php endif; ?>
-              <?php if ($keg['lokasi']): ?>
-              <div><i class="fas fa-map-marker-alt me-2 text-muted"></i><?= htmlspecialchars(mb_strimwidth($keg['lokasi'],0,40,'...')) ?></div>
-              <?php endif; ?>
-              <?php if ($keg['kuota']): ?>
-              <div><i class="fas fa-users me-2 text-muted"></i>Kuota: <?= $keg['total_daftar'] ?>/<?= $keg['kuota'] ?></div>
-              <?php endif; ?>
-            </div>
-            <a href="detail_kegiatan.php?id=<?= $keg['id'] ?>" class="btn btn-primary btn-sm w-100">
+
+            <h3 class="card-title"><?= htmlspecialchars($keg['judul']) ?></h3>
+            <div class="card-meta mb-3"><i class="fas fa-building"></i> <?= htmlspecialchars($keg['singkatan'] ?: $keg['org_nama']) ?></div>
+
+            <div class="card-meta mb-2"><i class="fas fa-calendar"></i> <?= formatTanggal($keg['tanggal']) ?></div>
+            <?php if ($keg['waktu_mulai']): ?>
+            <div class="card-meta mb-2"><i class="fas fa-clock"></i> <?= substr($keg['waktu_mulai'],0,5) ?><?= $keg['waktu_selesai'] ? ' – '.substr($keg['waktu_selesai'],0,5) : '' ?></div>
+            <?php endif; ?>
+            <?php if ($keg['lokasi']): ?>
+            <div class="card-meta mb-2"><i class="fas fa-map-marker-alt"></i> <?= htmlspecialchars(mb_strimwidth($keg['lokasi'],0,40,'...')) ?></div>
+            <?php endif; ?>
+            <?php if ($keg['kuota']): ?>
+            <div class="card-meta mb-3"><i class="fas fa-users"></i> Kuota: <?= $keg['total_daftar'] ?>/<?= $keg['kuota'] ?></div>
+            <?php endif; ?>
+
+            <a href="detail_kegiatan.php?id=<?= $keg['id'] ?>" class="btn btn-primary btn-sm w-100 mt-auto">
               <i class="fas fa-info-circle me-1"></i>Lihat Detail
             </a>
           </div>
-        </div>
+        </article>
       </div>
       <?php endwhile; ?>
     </div>

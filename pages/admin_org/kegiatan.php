@@ -191,7 +191,7 @@ if (isset($_GET['detail'])) {
     </form>
   </div>
 
-  <div class="row g-3">
+  <div class="row g-4">
     <?php if ($kegiatan->num_rows === 0): ?>
     <div class="col-12"><div class="empty-state"><i class="fas fa-calendar-alt"></i><p>Belum ada kegiatan.</p></div></div>
     <?php endif; ?>
@@ -199,32 +199,34 @@ if (isset($_GET['detail'])) {
     <div class="col-12 col-md-6 col-xl-4">
       <div class="kegiatan-card">
         <?php if ($keg['poster'] && file_exists('../../uploads/kegiatan/'.$keg['poster'])): ?>
-        <div class="kegiatan-poster">
-          <img src="/ormawa_center/uploads/kegiatan/<?= htmlspecialchars($keg['poster']) ?>" alt="Poster">
+        <div class="card-poster">
+          <img src="/ormawa_center/uploads/kegiatan/<?= htmlspecialchars($keg['poster']) ?>" alt="Poster kegiatan">
         </div>
         <?php else: ?>
-        <div class="kegiatan-poster-placeholder"><i class="fas fa-calendar-alt"></i></div>
+        <div class="card-poster">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
         <?php endif; ?>
-        <div class="kegiatan-body">
-          <div class="d-flex justify-content-between align-items-start mb-2">
-            <span class="badge-kategori badge-hima"><?= formatTanggal($keg['tanggal']) ?></span>
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3 gap-2">
+            <span class="badge bg-primary-subtle text-primary" style="font-size:.75rem;padding:.35rem .65rem;border-radius:999px;"><?= formatTanggal($keg['tanggal']) ?></span>
             <?= badgeStatusKegiatan($keg['status']) ?>
           </div>
-          <h6 class="fw-700 mb-1"><?= htmlspecialchars($keg['judul']) ?></h6>
-          <div class="kegiatan-meta">
-            <?php if ($keg['waktu_mulai']): ?><span><i class="fas fa-clock me-1 text-primary"></i><?= substr($keg['waktu_mulai'],0,5) ?></span><?php endif; ?>
-            <?php if ($keg['lokasi']): ?><span><i class="fas fa-map-marker-alt me-1 text-danger"></i><?= htmlspecialchars(mb_strimwidth($keg['lokasi'],0,30,'...')) ?></span><?php endif; ?>
-            <?php if ($keg['kuota']): ?><span><i class="fas fa-users me-1 text-success"></i>Kuota: <?= (int)$keg['kuota'] ?></span><?php endif; ?>
+          <div class="card-title"><?= htmlspecialchars($keg['judul']) ?></div>
+          <?php if ($keg['lokasi'] || $keg['waktu_mulai'] || $keg['kuota']): ?>
+          <div class="card-meta flex-column align-items-start gap-2">
+            <?php if ($keg['waktu_mulai']): ?><span><i class="fas fa-clock"></i> <?= substr($keg['waktu_mulai'],0,5) ?><?= $keg['waktu_selesai'] ? ' – '.substr($keg['waktu_selesai'],0,5) : '' ?></span><?php endif; ?>
+            <?php if ($keg['lokasi']): ?><span><i class="fas fa-map-marker-alt"></i> <?= htmlspecialchars(mb_strimwidth($keg['lokasi'],0,40,'...')) ?></span><?php endif; ?>
+            <?php if ($keg['kuota']): ?><span><i class="fas fa-users"></i> Kuota: <?= (int)$keg['kuota'] ?></span><?php endif; ?>
           </div>
-          <div class="kegiatan-actions">
+          <?php endif; ?>
+          <div class="d-flex gap-2 mt-auto">
             <a href="?detail=<?= $keg['id'] ?>" class="btn-action btn-info-action" title="Detail"><i class="fas fa-eye"></i></a>
-      <button
-    class="btn-action btn-edit-action"
-    title="Edit"
-    data-keg='<?= htmlspecialchars(json_encode($keg), ENT_QUOTES, "UTF-8") ?>'
-    onclick="editKeg(JSON.parse(this.dataset.keg))">
-    <i class="fas fa-edit"></i>
-</button>
+            <button class="btn-action btn-edit-action" title="Edit"
+                    data-keg='<?= htmlspecialchars(json_encode($keg), ENT_QUOTES, "UTF-8") ?>'
+                    onclick="editKeg(JSON.parse(this.dataset.keg))">
+              <i class="fas fa-edit"></i>
+            </button>
             <form method="POST" class="d-inline" onsubmit="return confirm('Hapus kegiatan ini?')">
               <input type="hidden" name="action" value="hapus">
               <input type="hidden" name="id" value="<?= $keg['id'] ?>">

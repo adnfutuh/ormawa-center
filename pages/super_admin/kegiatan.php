@@ -129,7 +129,7 @@ if (isset($_GET['detail'])) {
   </div>
 
   <!-- Cards -->
-  <div class="row g-3">
+  <div class="row g-4">
     <?php if ($kegiatan->num_rows === 0): ?>
     <div class="col-12"><div class="empty-state"><i class="fas fa-calendar-alt"></i><p>Belum ada kegiatan.</p></div></div>
     <?php endif; ?>
@@ -137,29 +137,31 @@ if (isset($_GET['detail'])) {
     <div class="col-12 col-md-6 col-xl-4">
       <div class="kegiatan-card">
         <?php if ($keg['poster'] && file_exists('../../uploads/poster/'.$keg['poster'])): ?>
-        <div class="kegiatan-poster">
-          <img src="/ormawa_center/uploads/poster/<?= $keg['poster'] ?>" alt="Poster">
+        <div class="card-poster">
+          <img src="/ormawa_center/uploads/poster/<?= htmlspecialchars($keg['poster']) ?>" alt="Poster kegiatan">
         </div>
         <?php else: ?>
-        <div class="kegiatan-poster-placeholder"><i class="fas fa-calendar-alt"></i></div>
+        <div class="card-poster">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
         <?php endif; ?>
-        <div class="kegiatan-body">
-          <div class="d-flex justify-content-between align-items-start mb-2">
-            <span class="badge-kategori badge-ukm"><?= htmlspecialchars($keg['singkatan']??$keg['org_nama']) ?></span>
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-3 gap-2">
+            <span class="badge bg-secondary-subtle text-secondary" style="font-size:.75rem;padding:.35rem .65rem;border-radius:999px;"><?= htmlspecialchars($keg['singkatan']??$keg['org_nama']) ?></span>
             <?= badgeStatusKegiatan($keg['status']) ?>
           </div>
-          <h6 class="fw-700 mb-1"><?= htmlspecialchars($keg['judul']) ?></h6>
-          <div class="kegiatan-meta">
-            <span><i class="fas fa-calendar me-1 text-primary"></i><?= formatTanggal($keg['tanggal']) ?></span>
-            <?php if ($keg['lokasi']): ?><span><i class="fas fa-map-marker-alt me-1 text-danger"></i><?= htmlspecialchars(mb_strimwidth($keg['lokasi'],0,30,'...')) ?></span><?php endif; ?>
+          <div class="card-title"><?= htmlspecialchars($keg['judul']) ?></div>
+          <div class="card-meta flex-column align-items-start gap-2">
+            <span><i class="fas fa-calendar"></i> <?= formatTanggal($keg['tanggal']) ?></span>
+            <?php if ($keg['lokasi']): ?><span><i class="fas fa-map-marker-alt"></i> <?= htmlspecialchars(mb_strimwidth($keg['lokasi'],0,40,'...')) ?></span><?php endif; ?>
           </div>
-          <div class="kegiatan-actions">
-            <a href="?detail=<?= $keg['id'] ?>" class="btn-action btn-info-action"><i class="fas fa-eye"></i></a>
-            <button class="btn-action btn-edit-action" onclick='editKeg(<?= json_encode($keg) ?>)'><i class="fas fa-edit"></i></button>
+          <div class="d-flex gap-2 mt-auto">
+            <a href="?detail=<?= $keg['id'] ?>" class="btn-action btn-info-action" title="Detail"><i class="fas fa-eye"></i></a>
+            <button class="btn-action btn-edit-action" type="button" onclick='editKeg(<?= json_encode($keg) ?>)' title="Edit"><i class="fas fa-edit"></i></button>
             <form method="POST" class="d-inline" onsubmit="return confirm('Hapus kegiatan ini?')">
               <input type="hidden" name="action" value="hapus">
               <input type="hidden" name="id" value="<?= $keg['id'] ?>">
-              <button class="btn-action btn-danger-action"><i class="fas fa-trash"></i></button>
+              <button class="btn-action btn-danger-action" title="Hapus"><i class="fas fa-trash"></i></button>
             </form>
           </div>
         </div>
