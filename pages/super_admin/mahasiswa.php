@@ -81,6 +81,9 @@ $mahasiswa = $conn->query("
 $prodi_list  = $conn->query("SELECT DISTINCT prodi FROM mahasiswa WHERE prodi IS NOT NULL AND prodi!='' ORDER BY prodi");
 $angkatan_list = $conn->query("SELECT DISTINCT angkatan FROM mahasiswa WHERE angkatan IS NOT NULL ORDER BY angkatan DESC");
 $orgs_list   = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE status='aktif' ORDER BY nama");
+$total_mhs  = $conn->query("SELECT COUNT(*) AS c FROM mahasiswa")->fetch_assoc()['c'];
+$total_aktif = $conn->query("SELECT COUNT(*) AS c FROM users WHERE role='anggota' AND status='aktif'")->fetch_assoc()['c'];
+$total_nonaktif = $conn->query("SELECT COUNT(*) AS c FROM users WHERE role='anggota' AND status='nonaktif'")->fetch_assoc()['c'];
 ?>
 <?php include '../../includes/head.php'; ?>
 <div class="layout-wrapper">
@@ -96,9 +99,41 @@ $orgs_list   = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE st
     </button>
   </div>
 
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4">
+      <div class="stat-card">
+        <div class="stat-icon bg-blue"><i class="fas fa-users"></i></div>
+        <div>
+          <div class="stat-value"><?= $total_mhs ?></div>
+          <div class="stat-label">Total Mahasiswa</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+      <div class="stat-card">
+        <div class="stat-icon bg-green"><i class="fas fa-user-check"></i></div>
+        <div>
+          <div class="stat-value"><?= $total_aktif ?></div>
+          <div class="stat-label">Mahasiswa Aktif</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+      <div class="stat-card">
+        <div class="stat-icon bg-red"><i class="fas fa-user-slash"></i></div>
+        <div>
+          <div class="stat-value"><?= $total_nonaktif ?></div>
+          <div class="stat-label">Mahasiswa Nonaktif</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Filter -->
   <div class="card-custom mb-4">
-    <form method="GET" class="row g-2 align-items-end">
+    <div class="card-header-custom"><h6 class="fw-700 mb-0">Filter Data Mahasiswa</h6></div>
+    <div class="p-3 border-top">
+      <form method="GET" class="row g-3 align-items-end">
       <div class="col-md-4">
         <label class="form-label-custom">Cari</label>
         <div class="search-box"><i class="fas fa-search"></i>
@@ -138,7 +173,7 @@ $orgs_list   = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE st
           }
         </style>
         <thead><tr>
-          <th>No</th><th>NIM</th><th>Nama</th><th>Prodi</th><th>Angkatan</th><th>Organisasi</th><th>Status</th><th>Aksi</th>
+          <th>#</th><th>NIM</th><th>Nama</th><th>Prodi</th><th>Angkatan</th><th>Organisasi</th><th>Status</th><th>Aksi</th>
         </tr></thead>
         <tbody>
           <?php if ($mahasiswa->num_rows === 0): ?>
@@ -147,7 +182,7 @@ $orgs_list   = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE st
           <?php $no=1; while ($row = $mahasiswa->fetch_assoc()): ?>
           <tr>
             <td><?= $no++ ?></td>
-            <td><code><?= htmlspecialchars($row['nim']) ?></code></td>
+      
             <td>
               <div class="d-flex align-items-center gap-2">
                 <img src="<?= avatarUrl($row['foto']??'', $row['nama']) ?>" class="avatar-sm">
@@ -157,10 +192,11 @@ $orgs_list   = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE st
                 </div>
               </div>
             </td>
+                  <td><code><?= htmlspecialchars($row['nim']) ?></code></td>
             <td><?= htmlspecialchars($row['prodi']??'—') ?></td>
             <td><?= $row['angkatan'] ?? '—' ?></td>
-            <td><small class="text-muted"><?= htmlspecialchars($row['orgs']??'—') ?></small></td>
-            <td><span class="badge <?= ($row['user_status']??'aktif')==='aktif'?'badge-aktif':'badge-nonaktif' ?>"><?= ucfirst($row['user_status']??'aktif') ?></span></td>
+            <td><small class="text-muted text-truncate d-block" style="max-width:140px"><?= htmlspecialchars($row['orgs']??'—') ?></small></td>
+            <td><span class="badge <?= ($row['user_status']??'aktif')==='aktif'?'badge-soft-success':'badge-soft-danger' ?>"><?= ucfirst($row['user_status']??'aktif') ?></span></td>
             <td>
               <div class="d-flex gap-1">
                 <button class="btn-action btn-edit-action" onclick='editMhs(<?= json_encode($row) ?>)'><i class="fas fa-edit"></i></button>
