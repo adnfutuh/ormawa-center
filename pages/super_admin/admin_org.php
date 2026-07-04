@@ -103,9 +103,14 @@ $orgs_list = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE stat
   <div class="card-custom">
     <div class="table-responsive">
       <table class="table-custom">
+        <style>
+          th,td {
+            padding: 8px;
+          }
+        </style>
         <thead>
           <tr>
-            <th>#</th>
+            <th>No</th>
             <th>Admin</th>
             <th>Email</th>
             <th>Organisasi</th>

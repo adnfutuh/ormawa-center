@@ -107,7 +107,7 @@ $orgs_list   = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE st
       </div>
       <div class="col-md-3">
         <label class="form-label-custom">Program Studi</label>
-        <select name="prodi" class="form-select form-select-custom">
+        <select name="prodi" class="form-select">
           <option value="">Semua Prodi</option>
           <?php while ($r = $prodi_list->fetch_assoc()): ?>
           <option value="<?= htmlspecialchars($r['prodi']) ?>" <?= $prodi_f===$r['prodi']?'selected':'' ?>><?= htmlspecialchars($r['prodi']) ?></option>
@@ -116,7 +116,7 @@ $orgs_list   = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE st
       </div>
       <div class="col-md-2">
         <label class="form-label-custom">Angkatan</label>
-        <select name="angkatan" class="form-select form-select-custom">
+        <select name="angkatan" class="form-select">
           <option value="">Semua</option>
           <?php while ($r = $angkatan_list->fetch_assoc()): ?>
           <option value="<?= $r['angkatan'] ?>" <?= $ang_f==$r['angkatan']?'selected':'' ?>><?= $r['angkatan'] ?></option>
@@ -132,8 +132,13 @@ $orgs_list   = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE st
   <div class="card-custom">
     <div class="table-responsive">
       <table class="table-custom">
+        <style>
+          th,td {
+            padding: 8px;
+          }
+        </style>
         <thead><tr>
-          <th>#</th><th>NIM</th><th>Nama</th><th>Prodi</th><th>Angkatan</th><th>Organisasi</th><th>Status</th><th>Aksi</th>
+          <th>No</th><th>NIM</th><th>Nama</th><th>Prodi</th><th>Angkatan</th><th>Organisasi</th><th>Status</th><th>Aksi</th>
         </tr></thead>
         <tbody>
           <?php if ($mahasiswa->num_rows === 0): ?>
@@ -146,7 +151,7 @@ $orgs_list   = $conn->query("SELECT id, nama, singkatan FROM organisasi WHERE st
             <td>
               <div class="d-flex align-items-center gap-2">
                 <img src="<?= avatarUrl($row['foto']??'', $row['nama']) ?>" class="avatar-sm">
-                <div>
+                <div style="min-width:150px;">
                   <div class="fw-600"><?= htmlspecialchars($row['nama']) ?></div>
                   <div class="text-muted" style="font-size:11px"><?= htmlspecialchars($row['email']) ?></div>
                 </div>

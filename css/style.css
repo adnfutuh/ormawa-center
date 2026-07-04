@@ -1644,3 +1644,4 @@ textarea.form-control-custom {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; transition: background var(--transition); }
 ::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+

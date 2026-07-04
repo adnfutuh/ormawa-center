@@ -72,7 +72,7 @@ $tingkat_badge = [
       </div>
       <div class="col-md-3">
         <label class="form-label-custom">Tingkat</label>
-        <select name="tingkat" class="form-select form-select-custom">
+        <select name="tingkat" class="form-select">
           <option value="">Semua</option>
           <?php foreach(['Kampus','Kota','Provinsi','Nasional','Internasional'] as $t): ?>
           <option value="<?= $t ?>" <?= $tk_f===$t?'selected':'' ?>><?= $t ?></option>
@@ -87,7 +87,12 @@ $tingkat_badge = [
   <div class="card-custom">
     <div class="table-responsive">
       <table class="table-custom">
-        <thead><tr><th>#</th><th>Prestasi</th><th>Organisasi</th><th>Tingkat</th><th>Tahun</th><th>Keterangan</th><th>Aksi</th></tr></thead>
+        <style>
+          th,td {
+            padding: 10px;
+          }
+        </style>
+        <thead><tr><th>No</th><th>Prestasi</th><th>Organisasi</th><th>Tingkat</th><th>Tahun</th><th>Keterangan</th><th>Aksi</th></tr></thead>
         <tbody>
           <?php if ($prestasi->num_rows === 0): ?>
           <tr><td colspan="7" class="text-center py-4 text-muted">Belum ada data prestasi</td></tr>

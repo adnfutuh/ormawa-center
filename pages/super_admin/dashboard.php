@@ -73,7 +73,7 @@ $orgs = $conn->query("
       ['Pengumuman',         $s_peng,  'bullhorn',        'icon-pink'],
     ];
     foreach ($stats as $s): ?>
-    <div class="col-6 col-xl-2 col-md-4">
+    <div class="col-6 col-xl-2 col-md-4 d-flex">
       <div class="stat-card">
         <div class="stat-icon <?= $s[3] ?>"><i class="fas fa-<?= $s[1] ?>"></i></div>
         <div class="stat-value"><?= $s[1] ?></div>

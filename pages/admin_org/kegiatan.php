@@ -179,7 +179,7 @@ if (isset($_GET['detail'])) {
       </div>
       <div class="col-md-3">
         <label class="form-label-custom">Status</label>
-        <select name="status" class="form-select form-select-custom">
+        <select name="status" class="form-select">
           <option value="">Semua</option>
           <?php foreach($valid_status as $s): ?>
           <option value="<?= $s ?>" <?= $stat_f===$s?'selected':'' ?>><?= ucfirst($s) ?></option>
@@ -197,7 +197,7 @@ if (isset($_GET['detail'])) {
     <?php endif; ?>
     <?php while ($keg = $kegiatan->fetch_assoc()): ?>
     <div class="col-12 col-md-6 col-xl-4">
-      <div class="kegiatan-card">
+      <div class="kegiatan-card" style="padding:20px">
         <?php if ($keg['poster'] && file_exists('../../uploads/kegiatan/'.$keg['poster'])): ?>
         <div class="kegiatan-poster">
           <img src="/ormawa_center/uploads/kegiatan/<?= htmlspecialchars($keg['poster']) ?>" alt="Poster">
@@ -212,11 +212,11 @@ if (isset($_GET['detail'])) {
           </div>
           <h6 class="fw-700 mb-1"><?= htmlspecialchars($keg['judul']) ?></h6>
           <div class="kegiatan-meta">
-            <?php if ($keg['waktu_mulai']): ?><span><i class="fas fa-clock me-1 text-primary"></i><?= substr($keg['waktu_mulai'],0,5) ?></span><?php endif; ?>
-            <?php if ($keg['lokasi']): ?><span><i class="fas fa-map-marker-alt me-1 text-danger"></i><?= htmlspecialchars(mb_strimwidth($keg['lokasi'],0,30,'...')) ?></span><?php endif; ?>
-            <?php if ($keg['kuota']): ?><span><i class="fas fa-users me-1 text-success"></i>Kuota: <?= (int)$keg['kuota'] ?></span><?php endif; ?>
+            <?php if ($keg['waktu_mulai']): ?><span style="display:block"><i class="fas fa-clock me-1 text-primary"></i><?= substr($keg['waktu_mulai'],0,5) ?></span><?php endif; ?>
+            <?php if ($keg['lokasi']): ?><span style="display:block"><i class="fas fa-map-marker-alt me-1 text-danger"></i><?= htmlspecialchars(mb_strimwidth($keg['lokasi'],0,30,'...')) ?></span><?php endif; ?>
+            <?php if ($keg['kuota']): ?><span style="display:block"><i class="fas fa-users me-1 text-success"></i>Kuota: <?= (int)$keg['kuota'] ?></span><?php endif; ?>
           </div>
-          <div class="kegiatan-actions">
+          <div class="kegiatan-actions" style="display:flex; gap:5px; padding-top:10px">
             <a href="?detail=<?= $keg['id'] ?>" class="btn-action btn-info-action" title="Detail"><i class="fas fa-eye"></i></a>
       <button
     class="btn-action btn-edit-action"
@@ -267,7 +267,8 @@ if (isset($_GET['detail'])) {
             </div>
           </div>
         </div>
-        <div class="modal-footer-custom"><a href="kegiatan.php" class="btn-outline-custom">Tutup</a></div>
+        <div class="modal-footer-custom">
+          <a href="kegiatan.php" class="btn-outline-custom">Tutup</a></div>
       </div>
     </div>
   </div>

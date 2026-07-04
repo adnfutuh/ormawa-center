@@ -69,8 +69,8 @@ $pengumuman = $conn->query("
         <img src="<?= avatarUrl($mhs['foto'] ?? '', $mhs['nama']) ?>" alt="Foto Profil" style="border-radius:50%;width:64px;height:64px;object-fit:cover;">
       </div>
       <div>
-        <h3 class="text-white mb-1"><?= htmlspecialchars($mhs['nama']) ?></h3>
-        <p class="text-white-50 mb-0">
+        <h3 class="text-black mb-1"><?= htmlspecialchars($mhs['nama']) ?></h3>
+        <p class="text-black-50 mb-0">
           <i class="fas fa-id-card me-1"></i><?= htmlspecialchars($mhs['nim']) ?>
           <?php if ($mhs['prodi']): ?> &nbsp;·&nbsp; <?= htmlspecialchars($mhs['prodi']) ?><?php endif; ?>
           <?php if ($mhs['angkatan']): ?> &nbsp;·&nbsp; Angkatan <?= $mhs['angkatan'] ?><?php endif; ?>
@@ -139,9 +139,9 @@ $pengumuman = $conn->query("
         </div>
         <?php endif; ?>
         <?php while ($peng = $pengumuman->fetch_assoc()): ?>
-        <div class="activity-item">
+        <div class="activity-item py-2">
           <div class="activity-icon icon-blue"><i class="fas fa-bullhorn"></i></div>
-          <div class="activity-body">
+          <div class="activity-body pt-2">
             <div class="fw-600">
               <?= htmlspecialchars($peng['judul']) ?>
               <?php if ($peng['is_pinned']): ?><i class="fas fa-thumbtack text-warning ms-1" style="font-size:11px"></i><?php endif; ?>

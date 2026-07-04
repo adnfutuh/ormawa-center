@@ -2,6 +2,7 @@
 // pages/super_admin/laporan.php
 require_once '../../koneksi/koneksi.php';
 requireRole('super_admin');
+
 $pageTitle = 'Laporan';
 
 $s_org   = $conn->query("SELECT COUNT(*) AS c FROM organisasi WHERE status='aktif'")->fetch_assoc()['c'];
@@ -65,7 +66,7 @@ $pres_list = $conn->query("
       ['Anggota Terdaftar',   $s_angg,  'id-card',      'icon-pink'],
     ];
     foreach ($stats as $s): ?>
-    <div class="col-6 col-md-4 col-xl-2">
+    <div class="col-6 col-md-4 col-xl-2 d-flex">
       <div class="stat-card">
         <div class="stat-icon <?= $s[3] ?>"><i class="fas fa-<?= $s[2] ?>"></i></div>
         <div class="stat-value"><?= $s[1] ?></div>
@@ -80,7 +81,12 @@ $pres_list = $conn->query("
     <div class="card-header-custom"><h6 class="mb-0 fw-700"><i class="fas fa-building me-2 text-primary"></i>Rekap Per Organisasi</h6></div>
     <div class="table-responsive">
       <table class="table-custom">
-        <thead><tr><th>#</th><th>Organisasi</th><th>Kategori</th><th>Anggota Aktif</th><th>Kegiatan</th><th>Prestasi</th><th>Status</th></tr></thead>
+        <style>
+          th,td {
+            padding: 10px;
+          }
+        </style>
+        <thead><tr><th>No</th><th>Organisasi</th><th>Kategori</th><th>Anggota Aktif</th><th>Kegiatan</th><th>Prestasi</th><th>Status</th></tr></thead>
         <tbody>
           <?php $no=1; while ($row = $orgs->fetch_assoc()): ?>
           <tr>
@@ -105,7 +111,12 @@ $pres_list = $conn->query("
         <div class="card-header-custom"><h6 class="mb-0 fw-700"><i class="fas fa-calendar-alt me-2 text-primary"></i>Kegiatan Terbaru</h6></div>
         <div class="table-responsive">
           <table class="table-custom">
-            <thead><tr><th>Kegiatan</th><th>Org</th><th>Tanggal</th><th>Status</th></tr></thead>
+            <style>
+          th,td {
+            padding: 10px;
+          }
+        </style>
+            <thead><tr><th>Kegiatan</th><th>Kegiatan</th><th>Org</th><th>Tanggal</th><th>Status</th></tr></thead>
             <tbody>
               <?php while ($r = $keg_list->fetch_assoc()): ?>
               <tr>

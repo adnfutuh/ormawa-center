@@ -56,7 +56,7 @@ $aktivitas = $conn->query("
   <!-- Org Banner -->
   <div class="org-banner mb-4">
     <div class="org-banner-content">
-      <div class="org-banner-logo">
+      <div style="display:inline-block; float:left; margin-right:15px"class="org-banner-logo">
         <?php if ($ao['logo'] && file_exists('../../uploads/logo/'.$ao['logo'])): ?>
         <img src="/ormawa_center/uploads/logo/<?= $ao['logo'] ?>" alt="Logo">
         <?php else: ?>
@@ -64,8 +64,8 @@ $aktivitas = $conn->query("
         <?php endif; ?>
       </div>
       <div>
-        <h3 class="text-white mb-1"><?= htmlspecialchars($ao['org_nama']) ?></h3>
-        <p class="text-white-50 mb-0"><?= htmlspecialchars($ao['jabatan']) ?> · <?= $ao['kategori'] ?></p>
+        <h3 class="text-black mb-1"><?= htmlspecialchars($ao['org_nama']) ?></h3>
+        <p class="text-black-50 mb-0"><?= htmlspecialchars($ao['jabatan']) ?> · <?= $ao['kategori'] ?></p>
       </div>
     </div>
   </div>
@@ -80,9 +80,9 @@ $aktivitas = $conn->query("
       ['Prestasi',        $s_pres,  'trophy',        'icon-cyan'],
     ];
     foreach ($stats as $s): ?>
-    <div class="col-6 col-md-4 col-xl-2">
-      <div class="stat-card">
-        <div class="stat-icon <?= $s[3] ?>"><i class="fas fa-<?= $s[2] ?>"></i></div>
+    <div class="col-6 col-xl-2 col-md-4 d-flex align-items-stretch">
+      <div class="stat-card w-100 h-100">
+        <div class="stat-icon <?= $s[3] ?>"><i class="fas fa-<?= $s[1] ?>"></i></div>
         <div class="stat-value"><?= $s[1] ?></div>
         <div class="stat-label"><?= $s[0] ?></div>
       </div>
@@ -118,9 +118,9 @@ $aktivitas = $conn->query("
         <div class="p-4 text-center text-muted"><i class="fas fa-calendar-check mb-2 d-block" style="font-size:2rem;opacity:.3"></i>Tidak ada kegiatan mendatang</div>
         <?php endif; ?>
         <?php while ($keg = $keg_upcoming->fetch_assoc()): ?>
-        <div class="activity-item">
+        <div class="activity-item" style="margin-top:20px">
           <div class="activity-icon icon-orange"><i class="fas fa-calendar-alt"></i></div>
-          <div class="activity-body">
+          <div class="activity-body" style="margin-top:10px">
             <div class="fw-600"><?= htmlspecialchars($keg['judul']) ?></div>
             <div class="text-muted" style="font-size:12px"><i class="fas fa-calendar me-1"></i><?= formatTanggal($keg['tanggal']) ?><?php if ($keg['lokasi']): ?> · <?= htmlspecialchars(mb_strimwidth($keg['lokasi'],0,25,'...')) ?><?php endif; ?></div>
           </div>
@@ -139,9 +139,9 @@ $aktivitas = $conn->query("
         <div class="p-4 text-center text-muted"><i class="fas fa-bullhorn mb-2 d-block" style="font-size:2rem;opacity:.3"></i>Belum ada pengumuman</div>
         <?php endif; ?>
         <?php while ($peng = $peng_terbaru->fetch_assoc()): ?>
-        <div class="activity-item">
+        <div class="activity-item" style="margin-top:20px">
           <div class="activity-icon icon-blue"><i class="fas fa-bullhorn"></i></div>
-          <div class="activity-body">
+          <div class="activity-body" style="margin-top:10px">
             <div class="fw-600"><?= htmlspecialchars($peng['judul']) ?><?php if ($peng['is_pinned']): ?> <i class="fas fa-thumbtack text-warning ms-1" style="font-size:11px"></i><?php endif; ?></div>
             <div class="text-muted" style="font-size:12px"><?= date('d M Y', strtotime($peng['created_at'])) ?></div>
           </div>

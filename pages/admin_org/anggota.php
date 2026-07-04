@@ -84,7 +84,12 @@ $mhs_available = $conn->query("
   <div class="card-custom">
     <div class="table-responsive">
       <table class="table-custom">
-        <thead><tr><th>#</th><th>Mahasiswa</th><th>NIM</th><th>Prodi</th><th>Jabatan</th><th>Periode</th><th>Status</th><th>Aksi</th></tr></thead>
+        <style>
+          th,td{
+            padding :20px;
+          }
+        </style>
+        <thead><tr><th>No</th><th>Mahasiswa</th><th>NIM</th><th>Prodi</th><th>Jabatan</th><th>Periode</th><th>Status</th><th>Aksi</th></tr></thead>
         <tbody>
           <?php if ($anggota->num_rows === 0): ?>
           <tr><td colspan="8" class="text-center py-4 text-muted">Belum ada anggota</td></tr>
